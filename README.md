@@ -76,7 +76,7 @@ public static void main(String[] args) {
 
 Lanzo el servidor y me conecto a él con `netcat`:
 
-![partida](./imgs/partida-1.png)
+![partida](./imgs/partida1.png)
 
 Si el usuario cierra la partida de forma inesperada se recoge la excepción `NullPointerException`:
 
