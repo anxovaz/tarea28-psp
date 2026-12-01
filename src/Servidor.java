@@ -25,7 +25,7 @@ public class Servidor {
             BufferedReader entrada = new BufferedReader(new InputStreamReader(cliente.getInputStream()));
             PrintWriter salida = new PrintWriter(cliente.getOutputStream(), true);
 
-            salida.println("Intenta adivinar el número (0-100):");
+            salida.println("Intenta adivinar el número (1-100):");
             while(true) {
                 entradaUsr = entrada.readLine();
                 if(entradaUsr.toLowerCase().compareTo("adios") == 0){
