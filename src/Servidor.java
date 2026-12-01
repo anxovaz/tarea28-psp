@@ -7,11 +7,11 @@ import java.net.*;
 public class Servidor {
 
     /**
-     * Método main que espera a recibir una conexiín de un usuario y pedirle números hasta que lo adivine
+     * Método main que espera a recibir una conexión de un usuario y pedirle números hasta que lo adivine
      * @param args
      */
     public static void main(String[] args) {
-        int numeroSecreto = (int)(Math.random() * 101); // 0 to 100
+        int numeroSecreto = (int)(Math.random() * 100) +1; // 1 to 100
         int intentos = 1;
         String entradaUsr = "";
         try {
@@ -25,12 +25,11 @@ public class Servidor {
             BufferedReader entrada = new BufferedReader(new InputStreamReader(cliente.getInputStream()));
             PrintWriter salida = new PrintWriter(cliente.getOutputStream(), true);
 
+            salida.println("Intenta adivinar el número (0-100):");
             while(true) {
-                salida.println("Intenta adivinar el número (0-100):");
-
                 entradaUsr = entrada.readLine();
                 if(entradaUsr.toLowerCase().compareTo("adios") == 0){
-                    System.out.println("Ok, hasta luego");
+                    salida.println("ADIOS");
                     break;
                 }
 
@@ -41,7 +40,7 @@ public class Servidor {
                     } else if (numUsr > numeroSecreto) {
                         salida.println("MENOR");
                     } else {
-                        salida.println("Acierto en " + intentos);
+                        salida.println("ACIERTO en " + intentos + " intentos");
                         break;
                     }
                     intentos++;
